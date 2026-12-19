@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070b14" />
+  <title>Astro Crown Jump</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      width: 100%; height: 100%;
+      background: #070b14;
+      color: #e8f1ff;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      overflow: hidden;
+      touch-action: none;
+    }
+    #wrap {
+      position: relative;
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 25%, #12203b 0%, #070b14 70%);
+    }
+    canvas {
+      width: 100%; height: 100%;
+      max-width: 960px; max-height: 620px;
+      image-rendering: pixelated;
+      border-radius: 12px;
+      box-shadow: 0 0 40px rgba(0, 229, 255, 0.14);
+    }
+    .hud {
+      position: fixed; top: 12px; left: 14px; right: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      pointer-events: none; z-index: 5;
+      font-weight: 700; font-size: 14px; text-shadow: 0 2px 8px #000;
+    }
+    .hud span { background: rgba(10, 16, 30, 0.72); border: 1px solid rgba(0, 229, 255, 0.3); padding: 6px 12px; border-radius: 999px; }
+    .controls {
+      position: fixed; bottom: 16px; left: 16px; right: 16px;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      z-index: 6; pointer-events: none;
+    }
+    .dpad { display: flex; gap: 10px; pointer-events: auto; }
+    .btn {
+      width: 64px; height: 64px; border-radius: 18px;
+      border: 2px solid rgba(0, 229, 255, 0.55);
+      
